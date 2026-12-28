@@ -1,8 +1,7 @@
 import React from "react";
 import { Platform } from "react-native";
-import PropTypes from "prop-types";
 import { LinearGradient } from "expo-linear-gradient";
-import styled from "styled-components";
+import styled from "styled-components/native";
 import MoviePoster from "../../components/MoviePoster";
 import { BG_COLOR, TINT_COLOR } from "../../constants/Colors";
 import Layout from "../../constants/Layout";
@@ -140,19 +139,5 @@ const DetailPresenter = ({
     </MainContent>
   </Container>
 );
-
-DetailPresenter.propTypes = {
-  id: PropTypes.number.isRequired,
-  posterPhoto: PropTypes.string.isRequired,
-  backgroundPhoto: PropTypes.string,
-  title: PropTypes.string.isRequired,
-  voteAvg: PropTypes.number,
-  overview: PropTypes.string,
-  loading: PropTypes.bool.isRequired,
-  isMovie: PropTypes.bool.isRequired,
-  status: PropTypes.string,
-  date: PropTypes.string,
-  genres: PropTypes.array
-};
 
 export default DetailPresenter;

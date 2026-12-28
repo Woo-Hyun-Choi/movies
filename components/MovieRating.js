@@ -1,6 +1,5 @@
 import React from "react";
-import styled from "styled-components";
-import PropTypes from "prop-types";
+import styled from "styled-components/native";
 import { TINT_COLOR, GREY_COLOR } from "../constants/Colors";
 
 const Vote = styled.Text`
@@ -12,10 +11,5 @@ const Vote = styled.Text`
 const MovieRating = ({ votes, inSlide = false }) => (
   <Vote inSlide={inSlide}>⭐️ {`${votes} / 10`}</Vote>
 );
-
-MovieRating.propTypes = {
-  votes: PropTypes.number.isRequired,
-  inSlide: PropTypes.bool
-};
 
 export default MovieRating;

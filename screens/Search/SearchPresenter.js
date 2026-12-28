@@ -1,6 +1,5 @@
 import React from "react";
-import PropTypes from "prop-types";
-import styled from "styled-components";
+import styled from "styled-components/native";
 import { BG_COLOR, GREY_COLOR } from "../../constants/Colors";
 import Layout from "../../constants/Layout";
 import Loader from "../../components/Loader";
@@ -94,14 +93,5 @@ const SearchPresenter = ({
     </SearchResults>
   </Container>
 );
-
-SearchPresenter.propTypes = {
-  loading: PropTypes.bool.isRequired,
-  tvResults: PropTypes.array,
-  movieResults: PropTypes.array,
-  searchTerm: PropTypes.string,
-  handleSearchUpdate: PropTypes.func.isRequired,
-  onSubmitEditing: PropTypes.func.isRequired
-};
 
 export default SearchPresenter;

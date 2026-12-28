@@ -1,6 +1,5 @@
 import React from "react";
-import styled from "styled-components";
-import PropTypes from "prop-types";
+import styled from "styled-components/native";
 import Loader from "../../components/Loader";
 import MovieItem from "../../components/MovieItem";
 import Section from "../../components/Section";
@@ -67,12 +66,5 @@ const TVPresenter = ({ loading, popular, airingThisWeek, airingToday }) =>
       ) : null}
     </Container>
   );
-
-TVPresenter.propTypes = {
-  loading: PropTypes.bool.isRequired,
-  popular: PropTypes.array,
-  airingThisWeek: PropTypes.array,
-  airingToday: PropTypes.array
-};
 
 export default TVPresenter;

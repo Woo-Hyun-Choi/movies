@@ -1,27 +1,18 @@
-import { createStackNavigator } from "react-navigation-stack";
-import { createAppContainer } from "react-navigation";
+import { createStaticNavigation } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import TabNavigation from "./TabNavigation";
 import DetailScreen from "../screens/Detail";
 import { headerStyles } from "./config";
 
-const MainNavigation = createStackNavigator(
-  {
-    Tabs: {
-      screen: TabNavigation,
-      navigationOptions: { header: null }
-    },
+const MainNavigation = createNativeStackNavigator({
+  screenOptions: { ...headerStyles, headerBackButtonDisplayMode: "minimal" },
+  screens: {
+    Tabs: { screen: TabNavigation, options: { headerShown: false } },
     Detail: {
       screen: DetailScreen,
-      navigationOptions: {
-        ...headerStyles,
-        
-      }
+      options: ({ route }) => ({ title: route.params.title })
     }
-  },
-  {
-    headerMode: "screen",
-    headerBackTitleVisible: false
   }
-);
+});
 
-export default createAppContainer(MainNavigation);
+export default createStaticNavigation(MainNavigation);

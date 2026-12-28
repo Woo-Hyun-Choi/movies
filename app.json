@@ -2,8 +2,6 @@
   "expo": {
     "name": "movies",
     "slug": "movies",
-    "privacy": "public",
-    "sdkVersion": "35.0.0",
     "platforms": [
       "ios",
       "android",
@@ -12,11 +10,6 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#000000"
-    },
     "updates": {
       "fallbackToCacheTimeout": 0
     },
@@ -26,13 +19,20 @@
     "ios": {
       "supportsTablet": true
     },
-    "androidStatusBar": {
-      "barStyle": "light-content",
-      "backgroundColor": "#000"
-    },
     "android": {
       "package": "co.nomadcoders.nomad_movies",
       "versionCode": 1
-    }
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#000000"
+        }
+      ],
+      "expo-font"
+    ]
   }
 }
