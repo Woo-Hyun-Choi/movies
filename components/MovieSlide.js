@@ -1,7 +1,6 @@
 import React from "react";
-import PropTypes from "prop-types";
-import styled from "styled-components";
-import { withNavigation } from "react-navigation";
+import styled from "styled-components/native";
+import { useNavigation } from "@react-navigation/native";
 import makePhotoUrl from "../utils/makePhotoUrl";
 import Layout from "../constants/Layout";
 import MoviePoster from "./MoviePoster";
@@ -66,9 +65,10 @@ const MovieSlide = ({
   backgroundPhoto,
   title,
   voteAvg,
-  overview,
-  navigation
-}) => (
+  overview
+}) => {
+  const navigation = useNavigation();
+  return (
   <Container>
     <BgImage source={{ uri: makePhotoUrl(backgroundPhoto) }} />
     <Content>
@@ -89,9 +89,7 @@ const MovieSlide = ({
         ) : null}
         <BtnContainer
           onPress={() =>
-            navigation.navigate({
-              routeName: "Detail",
-              params: {
+            navigation.navigate("Detail", {
                 isMovie: true,
                 id,
                 posterPhoto,
@@ -99,8 +97,7 @@ const MovieSlide = ({
                 title,
                 voteAvg,
                 overview
-              }
-            })
+              })
           }
         >
           <BtnText>View details</BtnText>
@@ -108,15 +105,7 @@ const MovieSlide = ({
       </Column>
     </Content>
   </Container>
-);
-
-MovieSlide.propTypes = {
-  id: PropTypes.number.isRequired,
-  posterPhoto: PropTypes.string.isRequired, 
-  backgroundPhoto: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
-  voteAvg: PropTypes.number.isRequired,
-  overview: PropTypes.string.isRequired
+  );
 };
 
-export default withNavigation(MovieSlide);
+export default MovieSlide;

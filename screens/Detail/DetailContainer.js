@@ -3,18 +3,10 @@ import DetailPresenter from "./DetailPresenter";
 import { movies, tv } from "../../api";
 
 export default class extends React.Component {
-  static navigationOptions = ({ navigation }) => {
-    return {
-      title: navigation.getParam("title")
-    };
-  };
-
   constructor(props) {
     super(props);
     const {
-      navigation: {
-        state: {
-          params: {
+      route: { params: {
             isMovie,
             id,
             posterPhoto,
@@ -22,9 +14,7 @@ export default class extends React.Component {
             title,
             voteAvg,
             overview
-          }
-        }
-      }
+          } }
     } = props;
     this.state = {
       isMovie,

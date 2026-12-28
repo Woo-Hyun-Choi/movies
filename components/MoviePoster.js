@@ -1,6 +1,5 @@
 import React from "react";
-import PropTypes from "prop-types";
-import styled from "styled-components";
+import styled from "styled-components/native";
 import makePhotoUrl from "../utils/makePhotoUrl";
 
 const Image = styled.Image`
@@ -12,9 +11,5 @@ const Image = styled.Image`
 const MoviePoster = ({ path }) => (
   <Image source={{ uri: makePhotoUrl(path) }} />
 );
-
-MoviePoster.propTypes = {
-  path: PropTypes.string
-};
 
 export default MoviePoster; 

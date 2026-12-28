@@ -3,7 +3,7 @@ import axios from "axios";
 const api = axios.create({
   baseURL: "https://api.themoviedb.org/3/",
   params: {
-    api_key: "89d3f0041b658a6f2ed589bff335d401",
+    api_key: process.env.EXPO_PUBLIC_TMDB_API_KEY,
     language: "en-US"
   }
 });

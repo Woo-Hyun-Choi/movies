@@ -1,6 +1,5 @@
 import React from "react";
-import PropTypes from "prop-types";
-import styled from "styled-components";
+import styled from "styled-components/native";
 import MovieItem from "./MovieItem";
 
 const Container = styled.View`
@@ -24,14 +23,5 @@ const Section = ({ title, children, horizontal = true }) => (
     <ScrollView horizontal={horizontal}>{children}</ScrollView>
   </Container>
 );
-
-Section.propTypes = {
-  children: PropTypes.oneOfType([
-    PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node
-  ]),
-  horizontal: PropTypes.bool,
-  title: PropTypes.string.isRequired
-};
 
 export default Section;
